@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Сalculators & converters</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./css/main.min.css" />
+  </head>
+  <body>
+    <main>
+      <section class="deposit-calc" id="depositSection">
+        <div class="deposit-calc__wrapper">
+          <form class="deposit-calc__grid" name="deposit-calc">
+            <div class="deposit-calc__grid-title">
+              <h1 class="section-title title">Deposit Calculator</h1>
+            </div>
+            <div class="deposit-calc__grid-form">
+              <div class="deposit-calc__input-field">
+                <div class="input-row input">
+                  <label class="input__label-outside" for="deposit-amount"
+                    >Deposit Amount
+                  </label>
+                  <input
+                    class="input-row__control input__control input__control--outside"
+                    type="number"
+                    name="deposit-amount"
+                    id="deposit-amount"
+                    min="1"
+                    max="50000000"
+                    value="0"
+                    required
+                  />
+                </div>
+                <span class="text-feedback" id="deposit-amount-feedback"></span>
+              </div>
+
+              <div class="deposit-calc__input-field">
+                <div class="input-row input">
+                  <label class="input__label-outside" for="annual-rate"
+                    >Annual Interest Rate, %
+                  </label>
+                  <input
+                    class="input-row__control input__control input__control--outside"
+                    type="number"
+                    name="annual-rate"
+                    id="annual-rate"
+                    min="'0"
+                    max="100"
+                    value="0"
+                    required
+                  />
+                </div>
+                <span class="text-feedback" id="interest-rate-feedback"></span>
+              </div>
+
+              <div class="deposit-calc__input-field">
+                <div class="input-row input">
+                  <label class="input__label-outside" for="compound"
+                    >Compound Frequency
+                  </label>
+                  <select
+                    class="input-row__select input__select input__select--outside"
+                    name="compound"
+                    id="compound"
+                  >
+                    <option value="Monthly">Monthly</option>
+                    <option value="Quarterly">Quarterly</option>
+                    <option value="Semiannually">Semiannually</option>
+                    <option value="Annually">Annually</option>
+                  </select>
+                </div>
+                <span class="text-feedback" id="compound-feedback"></span>
+              </div>
+
+              <div class="deposit-calc__input-field">
+                <div class="inputs-group input">
+                  <span class="inputs-group__label-outside">Deposit Term</span>
+
+                  <div class="input">
+                    <label class="input__label-inside" for="term-years"
+                      >Years
+                    </label>
+                    <input
+                      class="inputs-group__control input__control input__control--inside"
+                      type="number"
+                      name="term-years"
+                      id="term-years"
+                      min="0"
+                      max="100"
+                      step="1"
+                      value="1"
+                      required
+                    />
+                  </div>
+
+                  <div class="input">
+                    <label class="input__label-inside" for="term-months"
+                      >Months
+                    </label>
+                    <input
+                      class="inputs-group__control input__control input__control--inside"
+                      type="number"
+                      name="term-months"
+                      id="term-months"
+                      min="0"
+                      max="11"
+                      step="1"
+                      value="0"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <span class="text-feedback" id="term-feedback"></span>
+              </div>
+
+              <div class="deposit-calc__input-field">
+                <div class="checkbox-group" id="monthly-addition-field">
+                  <div class="checkbox-group__checkbox input">
+                    <label
+                      class="checkbox-group__checkbox-label"
+                      for="monthly-addition-checkbox"
+                      >Monthly Addition
+                    </label>
+                    <div class="checkbox">
+                      <input
+                        class="checkbox__input"
+                        type="checkbox"
+                        name="monthly-addition-checkbox"
+                        id="monthly-addition-checkbox"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="checkbox-group__input input">
+                    <label
+                      class="input__label-inside"
+                      for="monthly-addition-amount"
+                      >Monthly Addition Amount:
+                    </label>
+                    <input
+                      class="input__control input__control--inside input__control--max"
+                      type="number"
+                      name="monthly-addition-amount"
+                      id="monthly-addition-amount"
+                      min="0"
+                      max="50000"
+                      value="0"
+                    />
+
+                    <span
+                      class="text-feedback"
+                      id="monthly-add-feedback"
+                    ></span>
+
+                    <p class="checkbox-group__text text-hint">
+                      Deposits are added at the end of each month (except the
+                      final one).
+                    </p>
+                    <p class="checkbox-group__text text-hint">
+                      Interest on each monthly addition starts accruing from the
+                      following month.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="deposit-calc__input-field">
+                <div class="checkbox-group" id="calc-inclusive-taxes-field">
+                  <div class="checkbox-group__checkbox input">
+                    <label
+                      class="checkbox-group__checkbox-label"
+                      for="taxes-checkbox"
+                      >Calculate inclusive of taxes
+                    </label>
+                    <div class="checkbox">
+                      <input
+                        class="checkbox__input"
+                        type="checkbox"
+                        name="taxes-checkbox"
+                        id="taxes-checkbox"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="checkbox-group__input input">
+                    <label class="input__label-inside" for="tax-rate"
+                      >Tax rate (%):
+                    </label>
+                    <input
+                      class="input__control input__control--inside input__control--max"
+                      type="number"
+                      name="tax-rate"
+                      id="tax-rate"
+                      min="0"
+                      max="100"
+                      value="0"
+                    />
+
+                    <span class="text-feedback" id="tax-rate-feedback"></span>
+
+                    <p class="checkbox-group__text text-hint">
+                      The tax is deducted when interest is paid.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                class="deposit-calc__btn btn btn__accent"
+                type="submit"
+                name="сalc-form-btn"
+              >
+                Calculate
+              </button>
+              <button class="btn" type="reset" name="reset-form-btn">
+                Clear
+              </button>
+            </div>
+
+            <div class="deposit-calc__grid-info">
+              <output class="deposit-calc__info">
+                <span
+                  class="deposit-calc__info-text deposit-calc__info-text--space block"
+                  >You will receive &#x1F680;
+                  <span
+                    class="deposit-calc__output-value deposit-calc__output-value--lg block"
+                    id="final-balance-out"
+                  ></span
+                ></span>
+
+                <span class="deposit-calc__output-label"
+                  >Money invested
+                  <span
+                    class="deposit-calc__output-value block"
+                    id="money-invested-out"
+                  ></span>
+                </span>
+
+                <span class="deposit-calc__output-label"
+                  >Interest rate
+                  <span
+                    class="deposit-calc__output-value block"
+                    id="interest-rate-out"
+                  ></span>
+                </span>
+
+                <span class="deposit-calc__output-label"
+                  >Interest rate after taxes
+                  <span
+                    class="deposit-calc__output-value block"
+                    id="rate-after-taxes-out"
+                  ></span>
+                </span>
+
+                <span class="deposit-calc__output-label"
+                  >Taxes withheld
+                  <span
+                    class="deposit-calc__output-value block"
+                    id="taxes-amount-out"
+                  ></span>
+                </span>
+              </output>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./js/main.js"></script>
+    <!-- <script src="./js/deposit-calc.js"></script> -->
+  </body>
+</html>
